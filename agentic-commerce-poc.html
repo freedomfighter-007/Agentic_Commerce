@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic Commerce 2026 • Live Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #f8fafc;
+        }
+
+        .glass {
+            background: white;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05);
+        }
+
+        .protocol-step {
+            transition: all 0.3s ease;
+        }
+        .protocol-step.completed {
+            border-color: #10b981;
+            background-color: #f0fdf4;
+        }
+
+        .panel-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e2937;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="max-w-7xl mx-auto p-8">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-10">
+            <div>
+                <h1 class="text-4xl font-semibold text-slate-900">Agentic Commerce 2026</h1>
+                <p class="text-slate-500 mt-1">Real-time Multi-Agent Protocol Demonstration</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="px-5 py-2 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium flex items-center gap-2">
+                    <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                    LIVE DEMO
+                </div>
+                <div class="text-sm text-slate-500">Customer</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6">
+            <!-- Customer Agent - Smaller -->
+            <div class="col-span-12 lg:col-span-4">
+                <div class="glass rounded-3xl p-8">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-3xl">
+                            👤
+                        </div>
+                        <div>
+                            <h2 class="panel-title">Customer Agent</h2>
+                            <p class="text-slate-500 text-sm">Customer • Shopping Agent</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div class="flex justify-between items-center p-5 bg-slate-50 rounded-2xl border border-slate-100">
+                            <div>
+                                <p class="text-xs text-slate-500">Loyalty Points</p>
+                                <p id="cust-loyalty" class="text-3xl font-semibold text-amber-600">1240</p>
+                            </div>
+                            <i class="fas fa-gem text-3xl text-amber-200"></i>
+                        </div>
+
+                        <div class="flex justify-between items-center p-5 bg-slate-50 rounded-2xl border border-slate-100">
+                            <div>
+                                <p class="text-xs text-slate-500">Available Balance</p>
+                                <p id="cust-balance" class="text-3xl font-semibold text-emerald-600">$2,450.00</p>
+                            </div>
+                            <i class="fas fa-wallet text-3xl text-emerald-200"></i>
+                        </div>
+
+                        <div class="p-5 bg-slate-50 rounded-2xl border border-slate-100">
+                            <p class="text-xs text-slate-500">Owned Items</p>
+                            <div id="cust-owned" class="mt-2 text-2xl font-medium text-slate-800">0 × Sony WH-1000XM6</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vendor Agent - Smaller -->
+            <div class="col-span-12 lg:col-span-4">
+                <div class="glass rounded-3xl p-8">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-3xl">
+                            🏬
+                        </div>
+                        <div>
+                            <h2 class="panel-title">Vendor Agent</h2>
+                            <p class="text-slate-500 text-sm">BestBuy • Merchant Agent</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div class="p-5 bg-slate-50 rounded-2xl border border-slate-100">
+                            <p class="text-xs text-slate-500">Product</p>
+                            <p id="vendor-product" class="text-xl font-semibold text-slate-800">Sony WH-1000XM6</p>
+                            <p class="text-emerald-600 text-sm">$353.10 <span class="line-through text-slate-400 text-xs">$398.00</span></p>
+                        </div>
+
+                        <div class="flex justify-between p-5 bg-slate-50 rounded-2xl border border-slate-100">
+                            <div>
+                                <p class="text-xs text-slate-500">Inventory</p>
+                                <p id="vendor-inventory" class="text-3xl font-semibold text-cyan-600">47</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-slate-500">Revenue</p>
+                                <p id="vendor-revenue" class="text-2xl font-semibold text-emerald-600">$0.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Controls + Protocol Flow -->
+            <div class="col-span-12 lg:col-span-4 space-y-6">
+                <!-- Action Buttons -->
+                <div class="glass rounded-3xl p-8">
+                    <button onclick="startJourney()"
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-6 rounded-2xl text-lg transition-all flex items-center justify-center gap-3">
+                        <i class="fas fa-rocket"></i>
+                        START AUTONOMOUS JOURNEY
+                    </button>
+
+                    <button onclick="simulateReturn()" id="return-btn"
+                            class="w-full mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-6 rounded-2xl text-lg transition-all flex items-center justify-center gap-3 hidden">
+                        <i class="fas fa-undo"></i>
+                        SIMULATE RETURN & REFUND
+                    </button>
+                </div>
+
+                <!-- Protocol Flow -->
+                <div class="glass rounded-3xl p-8">
+                    <h3 class="panel-title mb-6 flex items-center gap-2">
+                        <i class="fas fa-diagram-project text-blue-500"></i>
+                        Protocol Flow
+                    </h3>
+                    <div id="steps" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- Live Log - Full Width -->
+            <div class="col-span-12">
+                <div class="glass rounded-3xl p-8">
+                    <h3 class="panel-title mb-6 flex items-center gap-3">
+                        <i class="fas fa-terminal text-slate-400"></i>
+                        Live Protocol Log
+                    </h3>
+                    <div id="log-panel"
+                         class="bg-slate-50 border border-slate-200 rounded-2xl p-7 h-96 overflow-y-auto font-mono text-sm text-slate-700 leading-relaxed">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center text-slate-400 text-sm mt-10">
+            MCP • A2A • UCP • ACP • AP2 • Loyalty • Returns • Real-time Dual View
+        </div>
+    </div>
+
+    <script>
+        let orderId = null;
+        let finalPrice = 353.10;
+        let inventory = 47;
+        let customerLoyalty = 1240;
+        let customerBalance = 2450.00;
+        let customerOwned = 0;
+        let vendorRevenue = 0;
+
+        const stepsHTML = `
+            <div class="protocol-step border border-slate-200 bg-white rounded-2xl p-6" id="step-mcp">
+                <div class="flex items-start gap-4">
+                    <div class="w-9 h-9 flex-shrink-0 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center font-bold text-lg">M</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-semibold text-slate-800">MCP v1.2 • Model Context Protocol</p>
+                        <p class="text-slate-500 text-sm mt-1">Product discovery and loyalty balance query</p>
+                    </div>
+                </div>
+            </div>
+            <div class="protocol-step border border-slate-200 bg-white rounded-2xl p-6" id="step-a2a">
+                <div class="flex items-start gap-4">
+                    <div class="w-9 h-9 flex-shrink-0 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center font-bold text-lg">A2A</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-semibold text-slate-800">A2A v1.0 • Agent-to-Agent</p>
+                        <p class="text-slate-500 text-sm mt-1">Multi-agent negotiation (Shopping + Merchant + Loyalty)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="protocol-step border border-slate-200 bg-white rounded-2xl p-6" id="step-ucp">
+                <div class="flex items-start gap-4">
+                    <div class="w-9 h-9 flex-shrink-0 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center font-bold text-lg">U</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-semibold text-slate-800">UCP v1.1 • Universal Commerce Protocol</p>
+                        <p class="text-slate-500 text-sm mt-1">Cart management and checkout initiation</p>
+                    </div>
+                </div>
+            </div>
+            <div class="protocol-step border border-slate-200 bg-white rounded-2xl p-6" id="step-acp">
+                <div class="flex items-start gap-4">
+                    <div class="w-9 h-9 flex-shrink-0 bg-cyan-100 text-cyan-600 rounded-xl flex items-center justify-center font-bold text-lg">ACP</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-semibold text-slate-800">ACP v0.9 • Agentic Commerce Protocol</p>
+                        <p class="text-slate-500 text-sm mt-1">AI-native delegated checkout</p>
+                    </div>
+                </div>
+            </div>
+            <div class="protocol-step border border-slate-200 bg-white rounded-2xl p-6" id="step-ap2">
+                <div class="flex items-start gap-4">
+                    <div class="w-9 h-9 flex-shrink-0 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center font-bold text-lg">AP2</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-semibold text-slate-800">AP2 v1.0 • Agent Payments Protocol</p>
+                        <p class="text-slate-500 text-sm mt-1">Cryptographic payment mandate & settlement</p>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        function log(protocol, message, detail = "") {
+            const panel = document.getElementById('log-panel');
+            const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+            let html = `<div class="mb-6">
+                <div class="flex items-center gap-3 text-xs text-slate-400 mb-1">
+                    <span class="font-mono">${time}</span>
+                    ${protocol ? `<span class="px-3 py-1 bg-slate-100 rounded-lg text-slate-600">${protocol}</span>` : ''}
+                </div>
+                <div class="font-medium">${message}</div>`;
+
+            if (detail) {
+                html += `<div class="mt-2 text-xs bg-white border border-slate-100 p-4 rounded-xl text-slate-600">${detail}</div>`;
+            }
+            html += `</div>`;
+
+            panel.innerHTML += html;
+            panel.scrollTop = panel.scrollHeight;
+        }
+
+        function updateCustomerUI() {
+            document.getElementById('cust-loyalty').textContent = customerLoyalty;
+            document.getElementById('cust-balance').textContent = '$' + customerBalance.toFixed(2);
+            document.getElementById('cust-owned').innerHTML = `${customerOwned} × Sony WH-1000XM6`;
+        }
+
+        function updateVendorUI() {
+            document.getElementById('vendor-inventory').textContent = inventory;
+            document.getElementById('vendor-revenue').textContent = '$' + vendorRevenue.toFixed(2);
+        }
+
+        function markStepComplete(stepId) {
+            const step = document.getElementById(stepId);
+            if (step) step.classList.add('completed');
+        }
+
+        async function startJourney() {
+            document.getElementById('steps').innerHTML = stepsHTML;
+            document.getElementById('log-panel').innerHTML = '';
+            document.getElementById('return-btn').classList.add('hidden');
+
+            log("", "<span class='text-blue-700'>Autonomous Agentic Commerce Journey Started</span>");
+
+            // MCP
+            await delay(800);
+            log("MCP v1.2", "Product discovered and loyalty balance retrieved",
+                `Query: premium noise-cancelling headphones<br>Loyalty points: ${customerLoyalty}`);
+            markStepComplete('step-mcp');
+            updateCustomerUI();
+
+            // A2A
+            await delay(1000);
+            log("A2A v1.0", "Multi-agent negotiation in progress",
+                `Agents: Shopping Agent ↔ Merchant Agent ↔ Loyalty Agent`);
+            await delay(900);
+            log("A2A v1.0", "Negotiation completed • Loyalty points redeemed",
+                `500 points used • $25.00 discount applied`);
+            customerLoyalty -= 500;
+            updateCustomerUI();
+            markStepComplete('step-a2a');
+
+            // UCP
+            await delay(700);
+            log("UCP v1.1", "Cart updated and checkout initiated",
+                `Final price after negotiation: $${finalPrice}`);
+            markStepComplete('step-ucp');
+
+            // ACP
+            await delay(600);
+            log("ACP v0.9", "AI-native checkout delegated", "");
+            markStepComplete('step-acp');
+
+            // AP2
+            await delay(1100);
+            log("AP2 v1.0", "Payment authorized and settled via mandate",
+                `Amount: $${finalPrice} • Status: Completed`);
+
+            inventory -= 1;
+            customerOwned += 1;
+            vendorRevenue += finalPrice;
+            customerBalance -= finalPrice;
+
+            updateCustomerUI();
+            updateVendorUI();
+            markStepComplete('step-ap2');
+
+            orderId = "ORD-" + Date.now().toString().slice(-6);
+            log("", `<span class='text-emerald-700 font-semibold'>Purchase completed successfully • Order #${orderId}</span>`);
+
+            document.getElementById('return-btn').classList.remove('hidden');
+        }
+
+        function simulateReturn() {
+            if (!orderId) return alert("Please complete the purchase journey first.");
+
+            log("UCP v1.1", "Return request received", `Order: ${orderId} • Reason: Changed mind`);
+
+            setTimeout(() => {
+                log("AP2 v1.0", "Refund processed", `Full amount $${finalPrice} returned to customer`);
+
+                inventory += 1;
+                customerOwned -= 1;
+                vendorRevenue -= finalPrice;
+                customerBalance += finalPrice;
+                customerLoyalty += 500;
+
+                updateCustomerUI();
+                updateVendorUI();
+
+                log("", "<span class='text-emerald-700'>Return & refund completed • All values restored</span>");
+            }, 900);
+        }
+
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        window.onload = () => {
+            document.getElementById('steps').innerHTML = stepsHTML;
+            updateCustomerUI();
+            updateVendorUI();
+            log("", "Demo initialized. Click <strong>START AUTONOMOUS JOURNEY</strong> to begin the live protocol flow.");
+        };
+    </script>
+</body>
+</html>
